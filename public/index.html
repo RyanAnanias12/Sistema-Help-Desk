@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT Helper - Dashboard</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script defer src="script.js"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+<nav class="bg-blue-600 p-4 text-white shadow-lg">
+<div class="container mx-auto flex justify-between items-center">
+<h1 class="text-xl font-bold">🛠️ Suporte TI - Painel</h1>
+<span id="date-display" class="text-sm"></span>
+</div>
+</nav>
+
+<main class="container mx-auto p-6">
+
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+<div class="bg-white p-4 rounded-lg shadow border-l-4 border-red-500">
+<h3 class="text-gray-500 text-sm">Abertos</h3>
+<p class="text-2xl font-bold text-gray-800" id="count-abertos">0</p>
+</div>
+<div class="bg-white p-4 rounded-lg shadow border-l-4 border-yellow-500">
+<h3 class="text-gray-500 text-sm">Em Manutenção</h3>
+<p class="text-2xl font-bold text-gray-800" id="count-manutencao">0</p>
+</div>
+<div class="bg-white p-4 rounded-lg shadow border-l-4 border-green-500 cursor-pointer" onclick="showConcluidos()">
+<h3 class="text-gray-500 text-sm">Concluídos</h3>
+<p class="text-2xl font-bold text-gray-800" id="count-concluidos">0</p>
+</div>
+<div>
+<button onclick="addTicket()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">+ Novo Chamado</button>
+</div>
+</div>
+
+<section class="bg-white rounded-lg shadow p-6 mb-8">
+<h2 class="text-lg font-semibold mb-4">Fila de Atendimento</h2>
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b">
+<th>Prioridade</th>
+<th>Usuário</th>
+<th>Problema</th>
+<th>Responsável</th>
+<th>Status</th>
+<th>Ação</th>
+</tr>
+</thead>
+<tbody id="ticket-body"></tbody>
+</table>
+</section>
+
+<!-- Concluídos -->
+<section id="concluidos-section" class="bg-white rounded-lg shadow p-6 mb-8 hidden">
+<h2 class="text-lg font-semibold mb-4">📌 Chamados Concluídos</h2>
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b">
+<th>Prioridade</th>
+<th>Usuário</th>
+<th>Problema</th>
+<th>Responsável</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody id="concluidos-body"></tbody>
+</table>
+</section>
+
+<!-- Wiki -->
+<section class="bg-white rounded-lg shadow p-6">
+<h2 class="text-lg font-semibold mb-4">📖 Wiki de Soluções Rápidas</h2>
+<div id="wiki-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+</section>
+
+</main>
+</body>
+</html>
